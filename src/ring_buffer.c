@@ -93,7 +93,7 @@ bool rb_peek(const RingBuff *rb, uint8_t *out){
 }
 
 bool rb_isEmpty(const RingBuff *rb) {
-	assert(rb != NULL)
+	assert(rb != NULL);
 	
 	return (rb->head == rb->tail);
 }
@@ -101,7 +101,7 @@ bool rb_isEmpty(const RingBuff *rb) {
 bool rb_isFull(const RingBuff *rb) {
 	assert(rb != NULL);
 
-	return(rb->head + 1 == rb->tail);
+	return next(rb->head, rb->capacity) == rb->tail;
 }
 
 size_t rb_size(const RingBuff *rb) {
@@ -111,7 +111,18 @@ size_t rb_size(const RingBuff *rb) {
 		return(rb->capacity - rb->tail + rb->head);
 	}
 
-	return (rb->head - rb->tail)
+	return (rb->head - rb->tail);
 }
 
+size_t rb_available(const RingBuff *rb) {
+	assert(rb != NULL);
 
+	return rb->capacity - 1 - rb_size(rb);
+}
+
+void rb_reset(RingBuff *rb) {
+	assert(rb != NULL);
+
+	rb->head = 0;
+	rb->tail = 0;
+}

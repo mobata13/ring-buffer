@@ -146,14 +146,6 @@ size_t rb_size(const RingBuff *rb);
 size_t rb_available(const RingBuff *rb);
 
 
-/*
- * Returns the maximum number of elements the buffer can hold.
- *
- * Under the N-1 scheme, this is capacity - 1.
- */
-size_t rb_capacity(const RingBuff *rb);
-
-
 /* ==================== State management ==================== */
 
 /*
