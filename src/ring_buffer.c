@@ -92,13 +92,13 @@ bool rb_peek(const RingBuff *rb, uint8_t *out){
 	return true;
 }
 
-bool rb_isEmpty(const RingBuff *rb) {
+bool rb_is_empty(const RingBuff *rb) {
 	assert(rb != NULL);
 	
 	return (rb->head == rb->tail);
 }
 
-bool rb_isFull(const RingBuff *rb) {
+bool rb_is_full(const RingBuff *rb) {
 	assert(rb != NULL);
 
 	return next(rb->head, rb->capacity) == rb->tail;
