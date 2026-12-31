@@ -13,3 +13,5 @@ bin/
 core
 core.*
 
+/test_ring_buffer
+/core
